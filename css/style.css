@@ -1,0 +1,438 @@
+/* TECH STORE */
+* {
+    box-sizing: border-box; /* Asegura que el padding no aumente el tamaño total del elemento */
+    margin: 0;              /* Elimina el margen externo por defecto */
+    padding: 0;             /* Elimina el espacio interno por defecto */
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al usar enlaces ancla (#) */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0a0a0a; /* Fondo oscuro */
+    color: #ffffff;            /* Texto blanco */
+    line-height: 1.6;          /* Altura de línea para legibilidad */
+}
+
+/* --- TEXTOS GLOBALES --- */
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #888;      /* Color gris para subtítulos */
+    margin-bottom: 40px;
+}
+
+/* --- HEADER: Barra de navegación superior --- */
+header {
+    display: flex;
+    justify-content: space-between; /* Espacia logo y navegación a los extremos */
+    align-items: center;            /* Centra verticalmente los elementos */
+    padding: 12px 5%;
+    background: #2d96ff;            /* Fondo azul fuerte */
+    border-bottom: 2px solid #007bff;
+    position: sticky;               /* Se mantiene fijo arriba al bajar */
+    top: 0;
+    z-index: 100;                   /* Capa superior para que nada lo tape */
+    flex-wrap: wrap;                /* Permite que colapse en pantallas pequeñas */
+}
+
+.logo img {
+    height: 48px;
+}
+
+nav ul {
+    display: flex;
+    gap: 16px;              /* Espacio entre cada <li> */
+    list-style: none;       /* Quita las viñetas */
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    text-decoration: none;  /* Quita el subrayado */
+    color: #ccc;            /* Gris claro */
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover {
+    color: #000000;         /* Cambio de color al pasar el cursor */
+}
+
+.btn-login {
+    background: #007bff;    /* Botón azul brillante */
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(0, 123, 255, 0.25);
+}
+
+.btn-login:hover {
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.25); /* Efecto de brillo al hover */
+}
+
+/* --- HERO: Sección de bienvenida--- */
+.hero {
+    background: #0d1b2a;    /* Azul marino oscuro */
+    padding: 80px 5% 60px;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: #007bff;         /* Palabra clave en azul */
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #888;
+    max-width: 520px;
+    margin: 0 auto 32px;    /* Centra el bloque de texto */
+}
+
+.btn-cta {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 14px 36px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.25);
+}
+
+.btn-cta:hover {
+    box-shadow: 0 8px 30px rgba(0, 123, 255, 0.25);
+}
+
+/* --- GALLERY (CARRUSEL): Lógica de visualización sin JavaScript --- */
+.gallery {
+    padding: 70px 5%;
+    background: #ffffff;
+}
+
+.gallery input[type="radio"] {
+    display: none; /* Oculta los inputs de radio que controlan los slides */
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.carousel-track {
+    overflow: hidden; /* Oculta las fotos que no están activas */
+    width: 100%;
+    border-radius: 14px;
+}
+
+.carousel-slide {
+    display: none;   /* Por defecto, todos los slides están ocultos */
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain; /* Ajusta la imagen al contenedor sin recortarla */
+    padding: 20px;
+}
+
+.carousel-slide figcaption {
+    padding: 12px 16px 18px;
+    font-weight: 600;
+    color: #ccc;
+    border-top: 1px solid #1e1e1e;
+}
+
+.carousel-arrows {
+    z-index: 2; /* Asegura que las flechas estén sobre las imágenes */
+}
+
+.arrow {
+    display: none; /* Se ocultan todas las flechas por defecto */
+    font-size: 2rem;
+    color: #007bff;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.arrow:hover {
+    color: #000000;
+}
+
+/* --- LÓGICA DE ACTIVACIÓN POR SELECCIÓN (~ Selector de hermano) --- */
+
+/* Muestra el slide correspondiente al radio seleccionado */
+#slide1:checked~.carousel-wrapper .carousel-track .carousel-slide:nth-child(1),
+#slide2:checked~.carousel-wrapper .carousel-track .carousel-slide:nth-child(2),
+#slide3:checked~.carousel-wrapper .carousel-track .carousel-slide:nth-child(3),
+#slide4:checked~.carousel-wrapper .carousel-track .carousel-slide:nth-child(4) {
+    display: block;
+}
+
+/* Muestra la flecha izquierda correcta según el slide activo */
+#slide1:checked~.carousel-wrapper .arrow-left #arrow-left-1,
+#slide2:checked~.carousel-wrapper .arrow-left #arrow-left-2,
+#slide3:checked~.carousel-wrapper .arrow-left #arrow-left-3,
+#slide4:checked~.carousel-wrapper .arrow-left #arrow-left-4 {
+    display: block;
+}
+
+/* Muestra la flecha derecha correcta según el slide activo */
+#slide1:checked~.carousel-wrapper .arrow-right #arrow-right-1,
+#slide2:checked~.carousel-wrapper .arrow-right #arrow-right-2,
+#slide3:checked~.carousel-wrapper .arrow-right #arrow-right-3,
+#slide4:checked~.carousel-wrapper .arrow-right #arrow-right-4 {
+    display: block;
+}
+
+/* --- INDICADORES (PUNTOS) --- */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #1e1e1e;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.dot:hover {
+    background: #007bff;
+}
+
+/* Ilumina el punto azul correspondiente al slide activo */
+#slide1:checked~.carousel-dots .dot:nth-child(1),
+#slide2:checked~.carousel-dots .dot:nth-child(2),
+#slide3:checked~.carousel-dots .dot:nth-child(3),
+#slide4:checked~.carousel-dots .dot:nth-child(4) {
+    background: #007bff;
+}
+
+/* --- CATEGORÍAS: Tarjetas de productos --- */
+.categories {
+    padding: 70px 5%;
+    background: #ffffff;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Permite que las tarjetas se apilen en pantallas pequeñas */
+}
+
+.card {
+    background: #141414;
+    padding: 30px 24px;
+    border-radius: 14px;
+    flex: 1;                /* Se expanden para llenar el espacio */
+    min-width: 250px;       /* Ancho mínimo antes de saltar de línea */
+    max-width: 320px;
+    text-align: center;
+    border: 1px solid #1e1e1e;
+}
+
+.card:hover {
+    box-shadow: 0 12px 40px rgba(0, 123, 255, 0.12);
+    border-color: #007bff;  /* Borde azul al pasar el mouse */
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.card img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* --- PROMO: Sección de oferta especial --- */
+.promo {
+    text-align: center;
+    padding: 70px 5%;
+    background: #0d1b2a;
+}
+
+.promo-badge {
+    display: inline-block;
+    background: #ff4444;    /* Rojo para llamar la atención */
+    color: white;
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.promo img {
+    max-width: 280px;
+    height: auto;
+    margin: 24px auto;
+    display: block;
+}
+
+.promo h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.promo p {
+    color: #888;
+    margin-bottom: 28px;
+}
+
+/* --- LOCATION: Mapa y redes sociales --- */
+.location {
+    padding: 70px 5%;
+    background: #ffffff;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide la sección en 2 columnas iguales */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.map iframe {
+    border-radius: 14px;
+    width: 100%;
+}
+
+.social {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.social h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column; /* Botones de redes uno sobre otro */
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.social-link {
+    display: block;
+    text-decoration: none;
+    color: #ccc;
+    padding: 12px 16px;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.social-link:hover {
+    border-color: #007bff;
+    color: #fff;
+}
+
+.store-info p {
+    color: #888;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+/* --- FOOTER: Pie de página --- */
+footer {
+    padding: 30px 5%;
+    background: #ffffff;
+    text-align: center;
+    border-top: 1px solid #007bff;
+}
+
+footer p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+/* --- RESPONSIVE: Adaptación a dispositivos móviles --- */
+@media screen and (max-width: 768px) {
+    header {
+        justify-content: center; /* Centra logo y menú */
+        gap: 10px;
+    }
+
+    nav ul {
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem; /* Letra más pequeña en celulares */
+    }
+
+    .hero {
+        padding: 50px 5% 40px;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr; /* Cambia a una sola columna */
+    }
+
+    .carousel-wrapper {
+        max-width: 300px;
+    }
+
+    .carousel-slide img {
+        height: 200px;
+    }
+
+    .promo img {
+        max-width: 200px;
+    }
+}
